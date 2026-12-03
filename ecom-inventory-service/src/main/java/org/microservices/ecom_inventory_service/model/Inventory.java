@@ -1,4 +1,4 @@
-package org.microservices.ecom_inventory_service.entity;
+package org.microservices.ecom_inventory_service.model;
 
 
 import jakarta.persistence.Entity;
