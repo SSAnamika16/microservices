@@ -1,7 +1,9 @@
 package org.microservices.ecom_inventory_service.controllers;
 
 
-import org.microservices.ecom_inventory_service.entity.Inventory;
+
+
+import org.microservices.ecom_inventory_service.model.Inventory;
 import org.microservices.ecom_inventory_service.services.InventoryService;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,7 +19,7 @@ public class InventoryController {
     }
 
     @GetMapping("/{productId}")
-    public String checkInventory(@PathVariable String productId) {
+    public Inventory checkInventory(@PathVariable Long productId) {
 
         return inventoryService.checkStock(productId);
 
@@ -32,6 +34,11 @@ public class InventoryController {
     @PutMapping()
     public String updateProduct(@RequestBody Inventory inventory) {
         return inventoryService.updateProduct(inventory);
+    }
+
+    @DeleteMapping("/{productId}")
+    public String deleteProduct(@PathVariable Long productId) {
+        return inventoryService.deleteProduct(productId);
     }
 
 

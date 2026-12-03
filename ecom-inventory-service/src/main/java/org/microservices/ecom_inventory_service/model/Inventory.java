@@ -2,7 +2,7 @@ package org.microservices.ecom_inventory_service.model;
 
 
 import jakarta.persistence.Entity;
-import org.springframework.data.annotation.Id;
+import jakarta.persistence.Id;
 
 @Entity
 public class Inventory {
