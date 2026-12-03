@@ -1,14 +1,19 @@
 package org.microservices.ecom_order_service.service;
 
 
+import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.microservices.ecom_order_service.client.InventoryClient;
 import org.microservices.ecom_order_service.dto.Inventory;
 import org.microservices.ecom_order_service.exception.MyCustomRuntimeException;
 
+import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
+
+import java.net.URI;
+import java.util.List;
 
 @Service
 public class OrderService {
@@ -16,14 +21,22 @@ public class OrderService {
     private final InventoryClient inventoryClient;
     private final RestClient restClient;
 
-    public OrderService(RestClient restClient, InventoryClient inventoryClient ) {
+    private final DiscoveryClient discoveryClient;
+
+    public OrderService(RestClient restClient, InventoryClient inventoryClient, DiscoveryClient discoveryClient) {
         this.restClient = restClient;
         this.inventoryClient = inventoryClient;
+        this.discoveryClient = discoveryClient;
     }
 
 
     public String placeOrder(Long productId) {
         //TODO: Call inventory service to check stock
+
+        //these all automatically done by our feign client
+//       List<ServiceInstance> instances = discoveryClient.getInstances("ecom-inventory-service");
+//       ServiceInstance serviceInstance = instances.get(0);
+//       URI uri = serviceInstance.getUri();
 
 
 //        ResponseEntity<Inventory> entity = restClient.get()
