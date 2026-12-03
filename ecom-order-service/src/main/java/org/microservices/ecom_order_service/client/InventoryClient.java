@@ -1,10 +1,15 @@
 package org.microservices.ecom_order_service.client;
 
+import org.microservices.ecom_order_service.client.config.InventoryFeignClientConfig;
 import org.microservices.ecom_order_service.dto.Inventory;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
-@FeignClient(name = "inventory-service", url = "http://localhost:8081")
+@FeignClient(
+        name = "inventory-service",
+        url = "http://localhost:8081",
+        configuration = InventoryFeignClientConfig.class
+)
 public interface InventoryClient {
 
     @GetMapping("/inventory/{productId}")
