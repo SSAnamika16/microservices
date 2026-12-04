@@ -1,5 +1,6 @@
 package org.microservices.ecom_order_service.service;
 
+import io.github.resilience4j.ratelimiter.annotation.RateLimiter;
 import org.microservices.ecom_order_service.client.InventoryClient;
 import org.microservices.ecom_order_service.dto.Inventory;
 import org.springframework.retry.annotation.Backoff;
@@ -21,9 +22,15 @@ public class InventoryService {
             maxAttempts = 3,
             backoff = @Backoff(delay = 2000)
     )
+    @RateLimiter(name = "inventoryService", fallbackMethod = "fallbackMethod")
     public Inventory getInventory(Long productId) {
-        System.out.println("Calling Inventory service for productid: ");
+        System.out.println("Calling Inventory service for productId: " + productId);
         return inventoryClient.getInventory(productId);
+    }
+
+    public Inventory fallbackMethod(Long productId, Throwable throwable) {
+        System.out.println("Fallback Method called for productId: " + productId);
+        return new Inventory(productId.toString(), 0);
     }
 
 
