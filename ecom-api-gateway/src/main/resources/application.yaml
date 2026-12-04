@@ -7,11 +7,13 @@ spring:
         webflux:
           routes:
            - id: ecom-order-service
-             uri: http://localhost:8080
+#             uri: http://localhost:8080   static routing
+             uri: lb://ecom-order-service
              predicates:
                - Path=/order/**
            - id: ecom-inventory-service
-             uri: http://localhost:8081
+#             uri: http://localhost:8081
+             uri: lb://ecom-inventory-service
              predicates:
                - Path=/inventory/**
 

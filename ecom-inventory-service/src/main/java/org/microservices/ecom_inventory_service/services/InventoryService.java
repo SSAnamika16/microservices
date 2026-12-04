@@ -23,12 +23,6 @@ public class InventoryService {
 
         return inventory.get();
 
-//        if(inventory != null && inventory.get().getQuantity() > 0) {
-//            return "IN STOCK";
-//        }
-//
-//        return "OUT OF STOCK";
-
     }
 
     public String addProduct(Inventory inventory) {
